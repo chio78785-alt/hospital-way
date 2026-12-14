@@ -1,0 +1,1752 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Way V2</title>
+
+<style>
+:root {
+  --blue:#2563eb;
+  --navy:#172554;
+  --bg:#f4f7fc;
+  --muted:#64748b;
+  --line:#e5eaf2;
+  --green:#16a36a;
+  --yellow:#e9a322;
+  --red:#e45151;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#172033;
+  font-family:Arial,"Noto Sans KR",sans-serif;
+}
+
+button {
+  font:inherit;
+  cursor:pointer;
+}
+
+.app {
+  max-width:480px;
+  min-height:100vh;
+  margin:auto;
+  background:#f8faff;
+  position:relative;
+  padding-bottom:85px;
+}
+
+header {
+  padding:20px;
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:21px;
+  font-weight:800;
+  color:var(--blue);
+}
+
+.logo-icon {
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:#eaf1ff;
+  display:grid;
+  place-items:center;
+}
+
+.sub {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+main {
+  padding:18px;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
+.greeting {
+  font-size:22px;
+  font-weight:800;
+  margin:5px 0;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:17px;
+  margin-top:14px;
+}
+
+.card-title {
+  font-size:15px;
+  font-weight:750;
+  margin-bottom:12px;
+}
+
+.hospital-card {
+  background:linear-gradient(135deg,#2563eb,#1746b4);
+  color:white;
+  border:0;
+  padding:20px;
+}
+
+.hospital-name {
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:7px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.status.green {
+  background:#e4f7ee;
+  color:#168653;
+}
+
+.status.yellow {
+  background:#fff4d9;
+  color:#a36b00;
+}
+
+.status.red {
+  background:#ffebeb;
+  color:#c23d3d;
+}
+
+.hospital-card .status {
+  background:#ffffff24;
+  color:white;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:17px;
+}
+
+.stat {
+  background:#ffffff19;
+  border-radius:12px;
+  padding:12px;
+}
+
+.stat small {
+  display:block;
+  color:#dce8ff;
+  font-size:11px;
+}
+
+.stat strong {
+  display:block;
+  font-size:24px;
+  margin-top:6px;
+}
+
+.stat em {
+  font-size:12px;
+  font-style:normal;
+  font-weight:400;
+}
+
+.row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.queue-number {
+  font-size:36px;
+  font-weight:850;
+  color:var(--blue);
+  margin:5px 0;
+}
+
+.progress {
+  height:9px;
+  background:#eaf0fa;
+  border-radius:20px;
+  overflow:hidden;
+  margin:14px 0 8px;
+}
+
+.progress span {
+  display:block;
+  height:100%;
+  width:65%;
+  background:var(--blue);
+  border-radius:20px;
+}
+
+.big-time {
+  font-size:29px;
+  font-weight:800;
+  color:var(--blue);
+}
+
+.small-label {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.grid2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.quick {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:15px 12px;
+  text-align:left;
+  min-height:100px;
+}
+
+.quick .emoji {
+  font-size:25px;
+}
+
+.quick b {
+  display:block;
+  margin:8px 0 4px;
+  font-size:14px;
+}
+
+.quick small {
+  font-size:11px;
+  color:var(--muted);
+}
+
+.section-title {
+  font-size:19px;
+  font-weight:800;
+  margin:5px 0;
+}
+
+.section-desc {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.action {
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:12px;
+  padding:12px 15px;
+  font-weight:700;
+  width:100%;
+  margin-top:12px;
+}
+
+.secondary {
+  background:#edf3ff;
+  color:var(--blue);
+  border:0;
+  border-radius:10px;
+  padding:10px 13px;
+  font-weight:700;
+}
+
+.list-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.list-row:last-child {
+  border:0;
+}
+
+nav {
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(480px,100%);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  background:white;
+  border-top:1px solid var(--line);
+  padding:9px 3px max(10px,env(safe-area-inset-bottom));
+  z-index:10;
+}
+
+nav button {
+  border:0;
+  background:white;
+  color:#8994a5;
+  font-size:10px;
+  padding:5px 0;
+}
+
+nav button .nav-icon {
+  display:block;
+  font-size:21px;
+  margin-bottom:4px;
+}
+
+nav button.selected {
+  color:var(--blue);
+  font-weight:800;
+}
+
+.specialty-row { display:flex; gap:8px; overflow-x:auto; margin:10px 0 4px; padding-bottom:3px; }
+.specialty-chip { flex:0 0 auto; border:1px solid #d8e2f2; border-radius:999px; padding:8px 12px; color:#334155; background:#fff; font-size:12px; }
+.specialty-chip.active { background:#eaf1ff; color:var(--blue); border-color:#9bbcff; font-weight:800; }
+.tag { display:inline-block; padding:4px 8px; margin:3px 4px 0 0; border-radius:999px; background:#eef4ff; color:#3159a6; font-size:11px; font-weight:700; }
+.review-card,.doctor-card { border:1px solid var(--line); border-radius:13px; padding:13px; margin-top:10px; background:#fff; }
+.review-stars { color:#e9a322; font-weight:800; }
+.demo-note { color:#89651c; background:#fff8e8; padding:9px 10px; border-radius:9px; font-size:11px; line-height:1.55; margin-top:10px; }
+.doctor-card h3 { margin:0 0 5px; font-size:15px; }
+
+/* 병원 검색 */
+
+.search-box {
+  width:100%;
+  padding:13px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  background:white;
+  margin-top:14px;
+  font-size:14px;
+}
+
+.filter-row {
+  display:flex;
+  gap:8px;
+  margin:12px 0;
+  overflow-x:auto;
+}
+
+.filter-btn {
+  flex-shrink:0;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:9px 13px;
+  background:white;
+  color:#536174;
+  font-size:12px;
+}
+
+.filter-btn.active {
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
+.view-toggle {
+  display:flex;
+  background:#eaf0fa;
+  border-radius:11px;
+  padding:4px;
+  margin:12px 0;
+}
+
+.view-toggle button {
+  flex:1;
+  padding:10px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#64748b;
+  font-weight:700;
+  font-size:13px;
+}
+
+.view-toggle button.active {
+  background:white;
+  color:var(--blue);
+  box-shadow:0 2px 5px #0000000a;
+}
+
+.hospital-item {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  margin-top:11px;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.hospital-item:hover {
+  border-color:#9bbcff;
+}
+
+.hospital-item h3 {
+  margin:0 0 6px;
+  font-size:15px;
+}
+
+.hospital-meta {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.hospital-item .row {
+  margin-top:10px;
+}
+
+.hospital-item .status {
+  font-size:11px;
+}
+
+.map-simulation {
+  position:relative;
+  height:380px;
+  background:#eaf0e5;
+  border-radius:18px;
+  overflow:hidden;
+  margin-top:12px;
+  border:1px solid #dce4d8;
+}
+
+.map-road {
+  position:absolute;
+  background:#fff;
+  border:1px solid #dce3df;
+}
+
+.road1 {
+  width:120%;
+  height:42px;
+  left:-10%;
+  top:48%;
+  transform:rotate(-15deg);
+}
+
+.road2 {
+  width:40px;
+  height:120%;
+  left:55%;
+  top:-10%;
+  transform:rotate(10deg);
+}
+
+.map-block {
+  position:absolute;
+  background:#dce9d6;
+  border-radius:12px;
+}
+
+.pin {
+  position:absolute;
+  background:var(--blue);
+  color:white;
+  padding:9px 11px;
+  border-radius:14px 14px 14px 3px;
+  transform:rotate(-45deg);
+  box-shadow:0 3px 10px #0002;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.pin span {
+  display:block;
+  transform:rotate(45deg);
+}
+
+.map-label {
+  position:absolute;
+  font-size:11px;
+  color:#70816c;
+}
+
+.map-note {
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  background:white;
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:11px;
+  color:#64748b;
+}
+
+/* 상세 화면 */
+
+.detail-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:15px 0;
+}
+
+.back-btn {
+  border:0;
+  background:white;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  font-size:18px;
+  border:1px solid var(--line);
+}
+
+.detail-icon {
+  width:60px;
+  height:60px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+  background:#eaf1ff;
+}
+
+.detail-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:15px;
+}
+
+.detail-actions a {
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  padding:13px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.call-btn {
+  color:white;
+  background:var(--green);
+}
+
+.direction-btn {
+  color:white;
+  background:var(--blue);
+}
+
+.info-line {
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.info-line:last-child {
+  border:0;
+}
+
+.empty {
+  text-align:center;
+  padding:30px 10px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.forecast-list {
+  display:grid;
+  gap:10px;
+}
+
+.forecast-item {
+  display:grid;
+  grid-template-columns:65px 1fr 58px;
+  gap:9px;
+  align-items:center;
+  font-size:12px;
+}
+
+.bar-bg {
+  height:10px;
+  background:#edf1f6;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar-fill {
+  height:100%;
+  border-radius:20px;
+}
+
+.green-fill {background:#22ad79}
+.yellow-fill {background:#eab13b}
+.red-fill {background:#e45b5b}
+
+canvas {
+  width:100%;
+  height:190px;
+  display:block;
+}
+
+.recommend {
+  border:1px solid #bde9d2;
+  background:#f0fbf5;
+  border-radius:15px;
+  padding:15px;
+  margin-top:12px;
+}
+
+.time-chip {
+  display:inline-block;
+  background:white;
+  border:1px solid #d7eadf;
+  border-radius:9px;
+  padding:9px 12px;
+  margin:5px 5px 0 0;
+  font-weight:700;
+  font-size:13px;
+  color:#187d51;
+}
+
+.notice {
+  background:#fff8e8;
+  color:#936515;
+  border-radius:10px;
+  padding:11px;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:12px;
+}
+
+select {
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:9px;
+  background:white;
+  color:#25334a;
+}
+
+@media(min-width:600px) {
+  .app {
+    margin:20px auto;
+    border-radius:22px;
+    overflow:hidden;
+  }
+  nav {
+    bottom:20px;
+    border-radius:0 0 22px 22px;
+  }
+}
+
+/* 차분한 병원 안내 시스템: 각진 모서리, 단색, 얇은 구분선 */
+:root {
+  --blue:#236b66;
+  --navy:#263d3b;
+  --bg:#f1f3f2;
+  --muted:#65716f;
+  --line:#d9dfdc;
+  --green:#32735d;
+  --yellow:#a97823;
+  --red:#b84e4e;
+}
+
+body { background:#eef1ef; color:#263331; font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+* { border-radius:3px !important; }
+.app { background:#f8f9f8; box-shadow:none; }
+header { background:#fff; }
+.logo { color:var(--blue); }
+.logo-icon { border-radius:2px; background:#e8efed; }
+.card,.quick,.hospital-item,.review-card,.doctor-card { border-radius:3px; box-shadow:none; }
+.hospital-card { background:#315f5b; border-radius:3px; }
+.stat,.recommend,.notice { border-radius:3px; box-shadow:none; }
+.status,.specialty-chip,.tag,.time-chip,.filter-btn,.secondary,.action,
+.search-box,.back-btn,.view-toggle,.view-toggle button,select,
+.map-simulation,.detail-icon,.progress,.progress span,.bar-bg,.bar-fill { border-radius:3px; }
+.status.green { background:#e8efeb; color:#35624e; }
+.status.yellow { background:#f2eee4; color:#76591f; }
+.status.red { background:#f4e8e7; color:#994744; }
+.specialty-chip.active,.secondary,.view-toggle { background:#e9efed; color:var(--blue); }
+.action,.direction-btn { background:#315f5b; }
+.quick:hover,.hospital-item:hover { border-color:#8ea5a0; transform:none; }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:2px solid #236b66; outline-offset:2px; }
+
+@media(min-width:600px) {
+  .app { border-radius:3px; }
+  nav { border-radius:0; }
+}
+.access-tools { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.access-tools button { background:#fff; color:#263331; border:1px solid var(--line); padding:7px 9px; min-height:40px; font-size:12px; font-weight:700; }
+.caregiver-banner { display:none; margin-top:8px; padding:10px; border:2px solid #315f5b; background:#eef4f1; color:#203431; font-size:13px; font-weight:700; line-height:1.5; }
+.caregiver-on .caregiver-banner { display:block; }
+body.large-text main, body.large-text header { font-size:1.15rem; }
+body.large-text .muted, body.large-text .hospital-meta, body.large-text .section-desc,
+body.large-text .small-label, body.large-text .notice, body.large-text .demo-note,
+body.large-text .info-line, body.large-text .list-row { font-size:15px !important; line-height:1.8; }
+body.large-text button, body.large-text input, body.large-text textarea, body.large-text select { font-size:16px !important; min-height:44px; }
+body.large-text .section-title, body.large-text .card-title { font-size:21px; }
+body.high-contrast { background:#fff; color:#111; }
+body.high-contrast .muted, body.high-contrast .hospital-meta, body.high-contrast .section-desc,
+body.high-contrast .small-label { color:#333 !important; }
+body.high-contrast .card, body.high-contrast .hospital-item, body.high-contrast .quick,
+body.high-contrast input, body.high-contrast textarea, body.high-contrast select { border-color:#555 !important; }
+.operating-stamp { margin-top:7px; padding:8px; background:#f0f2f1; border-left:3px solid #64716f; color:#394542; font-size:11px; line-height:1.5; }
+.check-list { display:grid; gap:10px; margin-top:12px; }
+.check-row { display:flex; align-items:flex-start; gap:10px; padding:12px; border:1px solid var(--line); background:#fff; line-height:1.6; }
+.check-row input { width:20px; height:20px; flex:0 0 20px; margin-top:1px; accent-color:#315f5b; }
+.form-label { display:block; margin:14px 0 6px; font-weight:700; font-size:13px; }
+.form-control { width:100%; padding:11px; border:1px solid var(--line); background:#fff; color:#263331; font:inherit; }
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">✚</div>
+    Hospital Way
+  </div>
+  <div class="sub">더 편리한 병원 이용의 시작</div>
+  <div class="access-tools" aria-label="접근성 도구">
+    <button type="button" onclick="setLargeText(false)" aria-label="기본 글자 크기">가− 기본 글씨</button>
+    <button type="button" onclick="setLargeText(true)" aria-label="큰 글자">가+ 큰 글씨</button>
+    <button type="button" onclick="toggleHighContrast()" aria-pressed="false" id="contrastButton">고대비</button>
+    <button type="button" onclick="readCurrentPage()">읽어주기</button>
+    <button type="button" onclick="toggleCaregiverMode()" aria-pressed="false" id="caregiverButton">보호자 보기</button>
+  </div>
+  <div class="caregiver-banner" id="caregiverBanner" role="status">보호자 도움 모드: 글자와 대비를 키웠습니다. 이 기능은 화면 표시만 바꾸며 정보를 공유하거나 전송하지 않습니다.</div>
+</header>
+
+<main>
+
+<!-- 홈 -->
+<section class="page active" id="home">
+
+  <div class="greeting">안녕하세요! 👋</div>
+  <div class="muted">병원 이용 정보를 확인해 보세요.</div>
+
+  <div class="card hospital-card">
+    <div class="hospital-name">🏥 Hospital Way 종합병원</div>
+    <div class="muted">가상 병원 데이터 기반</div>
+
+    <div style="margin-top:15px">
+      <span class="status">● 전체 혼잡도 보통</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <small>현재 대기 인원</small>
+        <strong>12<em> 명</em></strong>
+      </div>
+      <div class="stat">
+        <small>예상 대기 시간</small>
+        <strong>24<em> 분</em></strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice" role="note"><b>운영정보 상태</b><br>현재 화면의 혼잡도·대기시간은 시연용 값입니다. 실제 병원 시스템과 연동되면 정보 출처와 마지막 갱신 시각을 함께 표시하도록 구성했습니다.</div>
+
+  <div class="card">
+    <div class="card-title">주요 서비스</div>
+
+    <div class="grid2">
+      <button class="quick" onclick="showPage('find')">
+        <div class="emoji">🏥</div>
+        <b>병원 찾기</b>
+        <small>주변 병원 검색</small>
+      </button>
+
+      <button class="quick" onclick="showPage('queue')">
+        <div class="emoji">🕒</div>
+        <b>대기 현황</b>
+        <small>내 진료 순서 확인</small>
+      </button>
+
+      <button class="quick" onclick="showPage('crowd')">
+        <div class="emoji">📊</div>
+        <b>혼잡도 예측</b>
+        <small>미래 혼잡도 확인</small>
+      </button>
+
+      <button class="quick" onclick="showPage('recommend')">
+        <div class="emoji">✨</div>
+        <b>방문 시간 추천</b>
+        <small>한산한 시간 찾기</small>
+      </button>
+      <button class="quick" onclick="showPage('prep')">
+        <div class="emoji">□</div>
+        <b>방문 전 준비</b>
+        <small>확인 항목 체크</small>
+      </button>
+      <button class="quick" onclick="showPage('aftercare')">
+        <div class="emoji">＋</div>
+        <b>방문 후 관리</b>
+        <small>다음 일정·메모</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="small-label">나의 진료 대기 번호</div>
+        <div class="queue-number">A-024</div>
+        <div class="muted">내과 · 김OO 의사</div>
+      </div>
+      <span class="status yellow">대기 중</span>
+    </div>
+
+    <div class="progress"><span></span></div>
+
+    <div class="row">
+      <span class="small-label">내 앞 대기 인원 3명</span>
+      <b style="color:var(--blue)">약 24분</b>
+    </div>
+
+    <button class="action" onclick="showPage('queue')">
+      대기 현황 자세히 보기
+    </button>
+  </div>
+</section>
+
+
+<!-- 방문 전 준비 -->
+<section class="page" id="prep">
+  <div class="detail-header"><button class="back-btn" onclick="showPage('home')" aria-label="홈으로">←</button><b>방문 전 준비</b></div>
+  <div class="section-desc">방문 전에 확인할 항목을 체크해 두세요.</div>
+  <div class="notice">앱 예약·접수를 전제로 하지 않습니다. 병원 전화 문의나 현장 안내로 확인하는 방법도 함께 사용할 수 있어요.</div>
+  <div class="card">
+    <div class="card-title">방문 체크리스트</div>
+    <div class="check-list">
+      <label class="check-row"><input type="checkbox"><span>방문할 병원·진료과·주소를 확인했어요.</span></label>
+      <label class="check-row"><input type="checkbox"><span>진료 시간과 접수 마감 여부를 병원 전화 또는 현장 안내로 확인했어요.</span></label>
+      <label class="check-row"><input type="checkbox"><span>병원이 안내한 준비물이나 필요한 서류를 확인했어요.</span></label>
+      <label class="check-row"><input type="checkbox"><span>검사 전 주의사항은 병원의 안내를 확인했어요.</span></label>
+      <label class="check-row"><input type="checkbox"><span>현재 복용 중인 약이나 궁금한 점을 의료진에게 물어볼 수 있도록 메모했어요.</span></label>
+    </div>
+  </div>
+  <div class="notice">검사 준비나 복용약 변경은 이 앱의 일반 안내로 판단하지 말고, 담당 의료진·병원의 안내를 따르세요.</div>
+</section>
+
+<!-- 방문 후 관리 -->
+<section class="page" id="aftercare">
+  <div class="detail-header"><button class="back-btn" onclick="showPage('home')" aria-label="홈으로">←</button><b>방문 후 관리</b></div>
+  <div class="section-desc">진료 후 전달받은 안내와 다음 일정을 정리해 보세요.</div>
+  <div class="card">
+    <div class="card-title">다음 일정 메모</div>
+    <label class="form-label" for="nextVisitDate">다음 방문 날짜</label>
+    <input class="form-control" type="date" id="nextVisitDate">
+    <label class="form-label" for="aftercareText">내가 기억할 안내·질문</label>
+    <textarea class="form-control" id="aftercareText" rows="4" maxlength="500" placeholder="진료 후 안내를 개인적으로 정리하는 메모"></textarea>
+    <button class="action" type="button" onclick="addAftercareItem()">이 화면에 메모 추가</button>
+    <div id="aftercareList" class="check-list" aria-live="polite"></div>
+  </div>
+  <div class="notice">메모는 시연용으로 현재 화면에서만 유지되며 새로고침하면 사라집니다. 민감한 건강정보나 개인정보는 입력하지 마세요. 복약·치료는 담당 의료진의 지시를 따르며, 앱이 치료 지침을 대신하지 않습니다.</div>
+</section>
+
+<!-- 병원 찾기 -->
+<section class="page" id="find">
+
+  <div class="section-title">주변 병원 찾기 🏥</div>
+  <div class="section-desc">원하는 병원이나 진료과를 검색해 보세요.</div>
+
+  <input
+    class="search-box"
+    id="hospitalSearch"
+    placeholder="병원·진료과·심장·혈관 키워드 검색"
+    oninput="renderHospitals()"
+  >
+
+  <div class="specialty-row" aria-label="대표 진료 분야 빠른 검색">
+    <button class="specialty-chip active" onclick="setSpecialty('all',this)">전체 분야</button>
+    <button class="specialty-chip" onclick="setSpecialty('심장',this)">❤️ 심장</button>
+    <button class="specialty-chip" onclick="setSpecialty('혈관',this)">🩸 혈관</button>
+    <button class="specialty-chip" onclick="setSpecialty('암',this)">🎗 암</button>
+    <button class="specialty-chip" onclick="setSpecialty('뇌·신경',this)">🧠 뇌·신경</button>
+    <button class="specialty-chip" onclick="setSpecialty('관절·척추',this)">🦴 관절·척추</button>
+    <button class="specialty-chip" onclick="setSpecialty('어린이',this)">🧸 어린이</button>
+    <button class="specialty-chip" onclick="setSpecialty('소화기',this)">🍽 소화기</button>
+    <button class="specialty-chip" onclick="setSpecialty('여성',this)">🌷 여성</button>
+    <button class="specialty-chip" onclick="setSpecialty('눈',this)">👁 눈</button>
+    <button class="specialty-chip" onclick="setSpecialty('피부',this)">✨ 피부</button>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">전체</button>
+    <button class="filter-btn" data-filter="low" onclick="setFilter('low',this)">여유</button>
+    <button class="filter-btn" data-filter="medium" onclick="setFilter('medium',this)">보통</button>
+    <button class="filter-btn" data-filter="high" onclick="setFilter('high',this)">혼잡</button>
+  </div>
+
+  <div class="view-toggle">
+    <button id="listToggle" class="active" onclick="switchView('list')">☰ 목록 보기</button>
+    <button id="mapToggle" onclick="switchView('map')">⌖ 지도 보기</button>
+  </div>
+
+  <div id="hospitalList"></div>
+  <div id="hospitalMap" style="display:none"></div>
+
+</section>
+
+
+<!-- 병원 상세 -->
+<section class="page" id="detail">
+
+  <div class="detail-header">
+    <button class="back-btn" onclick="showPage('find')">←</button>
+    <b>병원 상세 정보</b>
+  </div>
+
+  <div id="detailContent"></div>
+</section>
+
+
+<!-- 대기 현황 -->
+<section class="page" id="queue">
+
+  <div class="section-title">나의 대기 현황</div>
+  <div class="section-desc">현재 진료 순서와 예상 대기 시간을 확인하세요.</div>
+
+  <div class="card">
+    <div class="row">
+      <span class="muted">내 대기 번호</span>
+      <span class="status yellow">진료 대기 중</span>
+    </div>
+
+    <div class="queue-number">A-024</div>
+    <div class="muted">내과 · 김OO 의사</div>
+
+    <div class="progress"><span id="queueProgress"></span></div>
+
+    <div class="row">
+      <div>
+        <div class="small-label">내 앞 대기 인원</div>
+        <b id="ahead">3명</b>
+      </div>
+      <div>
+        <div class="small-label">예상 대기 시간</div>
+        <div class="big-time" id="waitTime">24분</div>
+      </div>
+    </div>
+
+    <button class="action" onclick="updateQueue()">대기 정보 새로고침</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">현재 진료 대기 상황</div>
+    <div class="list-row"><span>현재 진료 중</span><b>A-020</b></div>
+    <div class="list-row"><span>다음 진료 순서</span><b>A-021</b></div>
+    <div class="list-row"><span>내 대기 번호</span><b style="color:var(--blue)">A-024</b></div>
+    <div class="list-row"><span>평균 진료 시간</span><b>8분</b></div>
+  </div>
+
+  <div class="notice">
+    ※ 가상 대기 데이터입니다. 실제 병원 진료 순서와 다를 수 있습니다.
+  </div>
+</section>
+
+
+<!-- 병원 안내 -->
+<section class="page" id="guide">
+
+  <div class="section-title">병원 내부 안내</div>
+  <div class="section-desc">원하는 장소를 선택해 위치를 확인하세요.</div>
+
+  <div class="card">
+    <div class="card-title">병원 1층 안내도</div>
+
+    <div style="background:#edf2f8;padding:15px;border-radius:15px">
+      <div class="grid2">
+        <button class="quick" onclick="selectRoom('접수·수납 창구')">🧾<b>접수·수납</b></button>
+        <button class="quick" onclick="selectRoom('채혈실')">🩸<b>채혈실</b></button>
+        <button class="quick" onclick="selectRoom('내과 진료실')">🩺<b>내과 진료실</b></button>
+        <button class="quick" onclick="selectRoom('영상검사실')">🩻<b>영상검사실</b></button>
+      </div>
+    </div>
+
+    <div id="selectedRoom" class="muted" style="margin-top:12px">
+      선택한 장소: 내과 진료실
+    </div>
+  </div>
+</section>
+
+
+<!-- 혼잡도 -->
+<section class="page" id="crowd">
+
+  <div class="section-title">혼잡도 예측</div>
+  <div class="section-desc">현재 병원 상황과 앞으로 2시간의 혼잡도를 확인하세요.</div>
+
+  <div class="card">
+    <div class="row">
+      <b>현재 병원 혼잡도</b>
+      <span class="status yellow">보통</span>
+    </div>
+
+    <div class="forecast-list" style="margin-top:14px">
+      <div class="forecast-item">
+        <span>내과</span>
+        <div class="bar-bg"><div class="bar-fill yellow-fill" style="width:65%"></div></div>
+        <b>보통</b>
+      </div>
+
+      <div class="forecast-item">
+        <span>채혈실</span>
+        <div class="bar-bg"><div class="bar-fill green-fill" style="width:35%"></div></div>
+        <b>여유</b>
+      </div>
+
+      <div class="forecast-item">
+        <span>영상검사실</span>
+        <div class="bar-bg"><div class="bar-fill red-fill" style="width:88%"></div></div>
+        <b>혼잡</b>
+      </div>
+
+      <div class="forecast-item">
+        <span>수납 창구</span>
+        <div class="bar-bg"><div class="bar-fill green-fill" style="width:28%"></div></div>
+        <b>여유</b>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">향후 2시간 혼잡도 예측</div>
+    <div class="muted">시간대별 예상 혼잡도 변화</div>
+    <canvas id="forecastChart" width="400" height="190"></canvas>
+  </div>
+
+  <div class="notice">
+    ※ 예측 그래프는 가상 데이터 기반 시연입니다.
+  </div>
+</section>
+
+
+<!-- 방문 시간 추천 -->
+<section class="page" id="recommend">
+
+  <div class="section-title">방문 시간 추천</div>
+  <div class="section-desc">예상 혼잡도를 비교해 상대적으로 여유로운 시간대를 찾아보세요.</div>
+
+  <div class="card">
+    <div class="card-title">방문 예정 진료과</div>
+
+    <select id="department" onchange="renderRecommendation()">
+      <option>내과</option>
+      <option>정형외과</option>
+      <option>피부과</option>
+      <option>소아청소년과</option>
+    </select>
+
+    <div class="card-title" style="margin-top:20px">시간대별 예상 혼잡도</div>
+    <div id="timeSlots"></div>
+  </div>
+
+  <div class="recommend">
+    <b>✨ Hospital Way 추천</b>
+    <h3>오후 2시 방문 추천</h3>
+    <p class="muted">가상 시간대 데이터를 기준으로 상대적으로 여유로운 시간대입니다.</p>
+    <div class="time-chip">오후 2:00</div>
+    <div class="time-chip">예상 혼잡도: 여유</div>
+  </div>
+
+  <div class="notice">
+    ※ 실제 예약 가능 여부와 연동되지 않은 시연 기능입니다.
+  </div>
+</section>
+
+</main>
+
+
+<!-- 하단 메뉴 -->
+<nav>
+  <button class="selected" onclick="showPage('home',this)">
+    <span class="nav-icon">⌂</span>홈
+  </button>
+
+  <button onclick="showPage('find',this)">
+    <span class="nav-icon">🏥</span>병원 찾기
+  </button>
+
+  <button onclick="showPage('queue',this)">
+    <span class="nav-icon">◷</span>대기 현황
+  </button>
+
+  <button onclick="showPage('crowd',this)">
+    <span class="nav-icon">▥</span>혼잡도
+  </button>
+
+  <button onclick="showPage('recommend',this)">
+    <span class="nav-icon">✧</span>시간 추천
+  </button>
+</nav>
+
+</div>
+
+
+<script>
+
+/* =========================
+   가상 병원 데이터
+========================= */
+
+const hospitals = [
+  {
+    id:1,
+    name:"순천향대학교 천안병원",
+    department:"종합병원",
+    specialties:["내과","정형외과","피부과","소아청소년과"],
+    address:"충남 천안시 동남구 순천향6길 31",
+    phone:"041-570-2114",
+    hours:"평일 08:00 - 17:00",
+    lunch:"12:00 - 13:00",
+    distance:1.2,
+    crowd:"medium",
+    waiting:25,
+    icon:"🏥",
+    parking:"주차 가능",
+    description:"다양한 진료과를 갖춘 종합병원"
+  },
+  {
+    id:2,
+    name:"천안우리내과",
+    department:"내과 의원",
+    specialties:["내과"],
+    address:"충남 천안시 동남구 가상로 120",
+    phone:"041-555-1020",
+    hours:"평일 09:00 - 18:00",
+    lunch:"13:00 - 14:00",
+    distance:0.5,
+    crowd:"low",
+    waiting:10,
+    icon:"🩺",
+    parking:"주차 가능",
+    description:"일반 내과 진료를 제공하는 가상 의원"
+  },
+  {
+    id:3,
+    name:"행복 정형외과",
+    department:"정형외과 의원",
+    specialties:["정형외과"],
+    address:"충남 천안시 서북구 가상로 85",
+    phone:"041-555-2030",
+    hours:"평일 09:00 - 19:00",
+    lunch:"13:00 - 14:00",
+    distance:0.8,
+    crowd:"high",
+    waiting:45,
+    icon:"🦴",
+    parking:"주차 가능",
+    description:"관절과 근골격계 진료를 제공하는 가상 의원"
+  },
+  {
+    id:4,
+    name:"맑은 피부과",
+    department:"피부과 의원",
+    specialties:["피부과"],
+    address:"충남 천안시 동남구 가상로 210",
+    phone:"041-555-3040",
+    hours:"평일 09:30 - 18:30",
+    lunch:"13:00 - 14:00",
+    distance:1.6,
+    crowd:"low",
+    waiting:15,
+    icon:"🧴",
+    parking:"주차 가능",
+    description:"피부 진료를 제공하는 가상 의원"
+  },
+  {
+    id:5,
+    name:"아이사랑 소아과",
+    department:"소아청소년과 의원",
+    specialties:["소아청소년과"],
+    address:"충남 천안시 서북구 가상로 55",
+    phone:"041-555-4050",
+    hours:"평일 09:00 - 18:00",
+    lunch:"12:30 - 13:30",
+    distance:2.1,
+    crowd:"medium",
+    waiting:20,
+    icon:"👶",
+    parking:"주차 가능",
+    description:"소아청소년 진료를 제공하는 가상 의원"
+  },
+  {
+    id:6, name:"서울아산병원", department:"상급종합병원 · 심장혈관 분야",
+    specialties:["순환기내과","심장혈관흉부외과","종양내과","신경과","정형외과","소아청소년과","소화기내과","산부인과","안과","피부과"],
+    focus:["심장","혈관","암","뇌·신경","관절·척추","어린이","소화기","여성","눈","피부","대동맥","판막"],
+    address:"서울 송파구 올림픽로 43길 88", phone:"1688-7575", hours:"공식 홈페이지 확인", lunch:"공식 홈페이지 확인",
+    distance:null, crowd:"medium", waiting:null, icon:"❤️", parking:"공식 홈페이지 확인",
+    description:"공식 진료과 안내에 심장혈관흉부외과와 대동맥·판막·협심증/심근경색 관련 센터가 안내되어 있습니다.",
+    officialUrl:"https://www.amc.seoul.kr/asan/departments/deptDetail.do?hpCd=D043&moduleMenuId=3544&type=K"
+  },
+  {
+    id:7, name:"삼성서울병원", department:"상급종합병원 · 순환기내과",
+    specialties:["순환기내과","심장혈관흉부외과","종양내과","신경과","정형외과","소아청소년과","소화기내과","산부인과","안과","피부과"],
+    focus:["심장","혈관","암","뇌·신경","관절·척추","어린이","소화기","여성","눈","피부","대동맥","말초혈관"],
+    address:"서울 강남구 일원로 81", phone:"1599-3114", hours:"공식 홈페이지 확인", lunch:"공식 홈페이지 확인",
+    distance:null, crowd:"medium", waiting:null, icon:"🫀", parking:"공식 홈페이지 확인",
+    description:"공식 진료과 안내에 관상동맥·심부전·대동맥 및 말초혈관 질환 진료 분야가 소개되어 있습니다.",
+    officialUrl:"http://www.samsunghospital.com/home/reservation/deptDetailInfo.do?DP_CODE=IM2"
+  },
+  {
+    id:8, name:"서울대학교병원", department:"상급종합병원 · 순환기내과",
+    specialties:["순환기내과","심장혈관흉부외과","종양내과","신경과","정형외과","소아청소년과","소화기내과","산부인과","안과","피부과"],
+    focus:["심장","혈관","암","뇌·신경","관절·척추","어린이","소화기","여성","눈","피부","관상동맥","부정맥"],
+    address:"서울 종로구 대학로 101", phone:"1588-5700", hours:"공식 홈페이지 확인", lunch:"공식 홈페이지 확인",
+    distance:null, crowd:"medium", waiting:null, icon:"🩺", parking:"공식 홈페이지 확인",
+    description:"공식 진료과 안내에 심장 및 혈관질환 진료 분야가 소개되어 있습니다.",
+    officialUrl:"https://snuh.org/reservation/meddept/IMC/mainIntro.do"
+  }
+];
+
+const crowdNames = {
+  low:"여유",
+  medium:"보통",
+  high:"혼잡"
+};
+
+let currentFilter = "all";
+let currentSpecialty = "all";
+let currentView = "list";
+let selectedHospital = null;
+
+const pages = ["home","find","detail","queue","guide","crowd","recommend","prep","aftercare"];
+
+
+/* =========================
+   화면 전환
+========================= */
+
+function showPage(id,button) {
+
+  pages.forEach(p=>{
+    const el=document.getElementById(p);
+    if(el) el.classList.remove("active");
+  });
+
+  const target=document.getElementById(id);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>{
+    b.classList.remove("selected");
+  });
+
+  const navButtons=[...document.querySelectorAll("nav button")];
+  const navIndex=["home","find","queue","crowd","recommend"].indexOf(id);
+
+  if(navIndex>=0 && navButtons[navIndex]){
+    navButtons[navIndex].classList.add("selected");
+  }
+
+  if(id==="find") renderHospitals();
+  if(id==="crowd") drawChart();
+  if(id==="recommend") renderRecommendation();
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* =========================
+   병원 검색 / 필터
+========================= */
+
+function setFilter(filter,button) {
+  currentFilter=filter;
+
+  document.querySelectorAll(".filter-btn").forEach(b=>{
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  renderHospitals();
+}
+
+function setSpecialty(value,button) {
+  currentSpecialty=value;
+  document.querySelectorAll(".specialty-chip").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderHospitals();
+}
+
+function switchView(view) {
+  currentView=view;
+
+  document.getElementById("listToggle").classList.toggle("active",view==="list");
+  document.getElementById("mapToggle").classList.toggle("active",view==="map");
+
+  document.getElementById("hospitalList").style.display =
+    view==="list" ? "block" : "none";
+
+  document.getElementById("hospitalMap").style.display =
+    view==="map" ? "block" : "none";
+
+  renderHospitals();
+}
+
+function getFilteredHospitals() {
+  const search=document.getElementById("hospitalSearch").value.trim().toLowerCase();
+
+  return hospitals.filter(hospital=>{
+    const matchesSearch =
+      hospital.name.toLowerCase().includes(search) ||
+      hospital.department.toLowerCase().includes(search) ||
+      hospital.specialties.some(s=>s.toLowerCase().includes(search)) ||
+      (hospital.focus || []).some(s=>s.toLowerCase().includes(search));
+
+    const matchesFilter = currentFilter==="all" || hospital.crowd===currentFilter;
+    const matchesSpecialty = currentSpecialty==="all" ||
+      (hospital.focus || []).some(s=>s.includes(currentSpecialty)) ||
+      hospital.specialties.some(s=>s.includes(currentSpecialty)) ||
+      (currentSpecialty==="관절·척추" && hospital.specialties.some(s=>s.includes("정형외과"))) ||
+      (currentSpecialty==="어린이" && hospital.specialties.some(s=>s.includes("소아"))) ||
+      (currentSpecialty==="소화기" && hospital.specialties.some(s=>s.includes("소화기"))) ||
+      (currentSpecialty==="여성" && hospital.specialties.some(s=>s.includes("산부인과"))) ||
+      (currentSpecialty==="눈" && hospital.specialties.some(s=>s.includes("안과"))) ||
+      (currentSpecialty==="피부" && hospital.specialties.some(s=>s.includes("피부과"))) ||
+      (currentSpecialty==="뇌·신경" && hospital.specialties.some(s=>s.includes("신경")));
+
+    return matchesSearch && matchesFilter && matchesSpecialty;
+  });
+}
+
+function renderHospitals() {
+  const result=getFilteredHospitals();
+
+  if(currentView==="list"){
+    const container=document.getElementById("hospitalList");
+
+    if(result.length===0){
+      container.innerHTML='<div class="empty">검색 결과가 없습니다.</div>';
+      return;
+    }
+
+    container.innerHTML=result.map(h=>`
+      <div class="hospital-item" onclick="openHospital(${h.id})">
+        <div class="row">
+          <h3>${h.icon} ${h.name}</h3>
+          <span class="status ${h.crowd==="low"?"green":h.crowd==="medium"?"yellow":"red"}">
+            ${crowdNames[h.crowd]}
+          </span>
+        </div>
+
+        <div class="hospital-meta">
+          ${h.department}<br>
+          📍 ${h.distance ? `약 ${h.distance}km · ` : ""}${h.address}<br>
+          ${h.waiting ? `🕒 예상 대기 ${h.waiting}분` : "🏥 전문 진료 분야 정보 제공"}<br>
+          ${(h.focus || []).map(t=>`<span class="tag">${t}</span>`).join("")}
+          <div class="operating-stamp">운영정보: 시연 데이터 · 실시간 미연동</div>
+        </div>
+
+        <div class="row">
+          <button class="secondary" onclick="event.stopPropagation();openHospital(${h.id})">
+            상세 정보
+          </button>
+          <span style="font-size:12px;color:var(--blue)">병원 보기 →</span>
+        </div>
+      </div>
+    `).join("");
+  } else {
+    renderMap(result);
+  }
+}
+
+
+/* =========================
+   지도 시뮬레이션
+========================= */
+
+function renderMap(result) {
+  const container=document.getElementById("hospitalMap");
+
+  container.innerHTML=`
+    <div class="map-simulation">
+      <div class="map-block" style="width:28%;height:22%;left:7%;top:10%"></div>
+      <div class="map-block" style="width:22%;height:20%;right:9%;top:13%"></div>
+      <div class="map-block" style="width:26%;height:20%;left:10%;bottom:12%"></div>
+      <div class="map-block" style="width:25%;height:20%;right:10%;bottom:12%"></div>
+
+      <div class="map-road road1"></div>
+      <div class="map-road road2"></div>
+
+      <div class="map-label" style="top:5%;left:40%">병원 거리</div>
+      <div class="map-label" style="bottom:5%;right:10%">주거 지역</div>
+
+      <div style="position:absolute;top:48%;left:48%;font-size:22px">📍</div>
+
+      ${result.map((h,i)=>`
+        <div class="pin"
+          style="left:${12+(i*17)%65}%;top:${15+(i*19)%65}%"
+          onclick="openHospital(${h.id})">
+          <span>${h.icon}</span>
+        </div>
+      `).join("")}
+
+      <div class="map-note">
+        📍 병원 핀을 눌러 상세 정보를 확인하세요.
+      </div>
+    </div>
+  `;
+}
+
+
+/* =========================
+   병원 상세 정보
+========================= */
+
+let selectedDepartmentIndex=0;
+let activeHospitalTab="crowd";
+
+function openHospital(id) {
+  selectedHospital=hospitals.find(h=>h.id===id);
+  if(!selectedHospital) return;
+  selectedDepartmentIndex=0;
+  activeHospitalTab="crowd";
+  showPage("detail");
+  renderHospitalDetail();
+}
+
+function selectDepartment(index) {
+  selectedDepartmentIndex=index;
+  activeHospitalTab="crowd";
+  renderHospitalDetail();
+}
+
+function setHospitalTab(tab) {
+  activeHospitalTab=tab;
+  renderHospitalDetail();
+}
+
+function renderHospitalDetail() {
+  const h=selectedHospital;
+  if(!h) return;
+  const departments=h.specialties || [h.department];
+  const dept=departments[selectedDepartmentIndex] || departments[0];
+  const crowdLevels=["여유","보통","혼잡"];
+  const crowd=crowdLevels[(h.id+selectedDepartmentIndex)%crowdLevels.length];
+  const crowdClass=crowd==="여유"?"green":crowd==="보통"?"yellow":"red";
+  const wait=(h.waiting || 24) + selectedDepartmentIndex*5;
+  const tabBody=activeHospitalTab==="crowd" ? `
+    <div class="row"><b>${dept} 혼잡도</b><span class="status ${crowdClass}">${crowd}</span></div>
+    <div class="stats" style="color:#172033">
+      <div style="background:#f2f6fc;padding:14px;border-radius:12px"><small class="muted">예상 대기</small><strong style="display:block;color:var(--blue);font-size:22px;margin-top:5px">약 ${wait}분</strong></div>
+      <div style="background:#f2f6fc;padding:14px;border-radius:12px"><small class="muted">현재 상태</small><strong style="display:block;color:var(--blue);font-size:18px;margin-top:8px">${crowd}</strong></div>
+    </div>
+    <div class="demo-note">혼잡도와 대기시간은 화면 시연용 가상 데이터이며 실제 병원 현황과 다를 수 있습니다.</div>
+  ` : `
+    <div class="doctor-card">
+      <div class="row"><h3>👩‍⚕️ ${dept} 진료진</h3><span class="tag">의료진 정보</span></div>
+      <div class="hospital-meta">진료과: ${dept}<br>전문 분야: ${getFocusForDepartment(dept)}<br>이 화면은 진료과별 의료진 정보를 확인하는 영역입니다. 실제 성명·진료 일정은 병원 공식 안내를 확인하세요.</div>
+      ${h.officialUrl ? `<a class="action" style="display:block;text-align:center;text-decoration:none" href="${h.officialUrl}" target="_blank" rel="noopener">공식 의료진 정보 확인 →</a>` : `<div class="demo-note">현재 프로토타입에는 실제 의료진 정보가 연결되어 있지 않습니다.</div>`}
+    </div>
+  `;
+  document.getElementById("detailContent").innerHTML=`
+    <div class="card">
+      <div class="detail-icon">${h.icon}</div>
+      <h2 style="font-size:20px;margin:13px 0 5px">${h.name}</h2>
+      <div class="muted">${h.department}</div>
+      <div class="detail-actions">
+        <a class="call-btn" href="tel:${h.phone}">📞 전화하기</a>
+        <a class="direction-btn" href="https://map.naver.com/v5/search/${encodeURIComponent(h.name)}" target="_blank" rel="noopener">📍 길찾기</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">운영정보 및 갱신 상태</div>
+      <div class="info-line"><b>정보 출처</b><br>시연용 가상 데이터 · 실제 병원 운영 시스템 미연동</div>
+      <div class="info-line"><b>혼잡도·대기시간 갱신</b><br>실시간 연결 전 — 연동 후 데이터 제공처와 마지막 갱신 시각을 표시</div>
+      <div class="info-line"><b>진료시간·연락처</b><br>${h.hours} · ${h.phone}</div>
+    </div>
+    <div class="card">
+      <div class="card-title">진료과를 선택하세요</div>
+      <div class="specialty-row">${departments.map((d,i)=>`<button class="specialty-chip ${i===selectedDepartmentIndex?"active":""}" onclick="selectDepartment(${i})">${d}</button>`).join("")}</div>
+    </div>
+    <div class="card">
+      <div class="view-toggle">
+        <button class="${activeHospitalTab==="crowd"?"active":""}" onclick="setHospitalTab('crowd')">📊 혼잡도</button>
+        <button class="${activeHospitalTab==="staff"?"active":""}" onclick="setHospitalTab('staff')">👩‍⚕️ 진료진 정보</button>
+      </div>
+      ${tabBody}
+    </div>
+    <div class="card">
+      <div class="card-title">병원 기본 정보</div>
+      <div class="info-line"><b>📍 주소</b><br>${h.address}</div>
+      <div class="info-line"><b>🕒 진료 시간</b><br>${h.hours}</div>
+      <div class="info-line"><b>🩺 진료과</b><br>${departments.join(" · ")}</div>
+      <div class="info-line"><b>병원 소개</b><br>${h.description}</div>
+    </div>
+    <div class="card">
+      <div class="card-title">병원 후기 ⭐</div>
+      <div class="demo-note">후기 예시는 화면 시연용 가상 데이터이며 실제 환자 경험이나 병원 평가가 아닙니다. 직접 입력한 후기는 이 기기에만 저장됩니다.</div>
+      <div id="reviewList"></div>
+      <div style="margin-top:14px"><label class="small-label" for="reviewText">시연용 후기 작성</label>
+        <textarea id="reviewText" rows="3" maxlength="300" placeholder="개인정보나 민감한 진료정보를 적지 마세요." style="width:100%;margin-top:7px;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;resize:vertical"></textarea>
+        <button class="secondary" style="margin-top:8px" onclick="addReview(${h.id})">이 기기에서 후기 저장</button>
+      </div>
+    </div>
+  `;
+  renderReviews(h);
+}
+
+function getFocusForDepartment(dept) {
+  const terms={"순환기내과":"심장·혈관 질환","심장혈관흉부외과":"심장·혈관 수술","종양내과":"암 진료","신경과":"뇌·신경 질환","정형외과":"관절·척추·근골격계","소아청소년과":"어린이·청소년 진료","소화기내과":"위·장·간 등 소화기 질환","산부인과":"여성 건강","안과":"눈 질환","피부과":"피부 질환","내과":"내과 진료"};
+  return terms[dept] || dept+" 진료";
+}
+
+
+/* =========================
+   후기 및 의사 정보 (시연용 로컬 데이터)
+========================= */
+const demoReviews = {
+  1:[{stars:5,text:"접수와 안내가 편리했어요.",date:"시연용"}],
+  2:[{stars:4,text:"진료 안내가 이해하기 쉬웠어요.",date:"시연용"}],
+  6:[{stars:5,text:"전문센터 정보 확인 예시 후기입니다.",date:"시연용"}],
+  7:[{stars:4,text:"진료과 안내 예시 후기입니다.",date:"시연용"}],
+  8:[{stars:5,text:"의료진 정보 탐색 예시 후기입니다.",date:"시연용"}]
+};
+function renderReviews(h) {
+  const local=JSON.parse(localStorage.getItem("hospitalReviews") || "{}");
+  const reviews=[...(local[h.id] || []), ...(demoReviews[h.id] || [])];
+  const target=document.getElementById("reviewList");
+  if(!target) return;
+  target.innerHTML=reviews.length ? reviews.map(r=>`<div class="review-card"><div class="row"><span class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span><small class="muted">${r.date}</small></div><p style="font-size:13px;line-height:1.6;margin:8px 0 0">${escapeHtml(r.text)}</p></div>`).join("") : '<div class="empty">아직 등록된 후기가 없습니다.</div>';
+}
+function addReview(hospitalId) {
+  const text=document.getElementById("reviewText").value.trim();
+  if(!text) { alert("후기 내용을 입력해 주세요."); return; }
+  const local=JSON.parse(localStorage.getItem("hospitalReviews") || "{}");
+  local[hospitalId]=local[hospitalId] || [];
+  local[hospitalId].unshift({stars:5,text,date:"내 기기 · 방금"});
+  localStorage.setItem("hospitalReviews",JSON.stringify(local));
+  document.getElementById("reviewText").value="";
+  renderReviews(selectedHospital);
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+/* =========================
+   접근성·보호자 보기·방문 후 메모
+========================= */
+function setLargeText(enabled) {
+  document.body.classList.toggle("large-text", enabled);
+}
+function toggleHighContrast() {
+  const enabled=document.body.classList.toggle("high-contrast");
+  const button=document.getElementById("contrastButton");
+  button.setAttribute("aria-pressed",String(enabled));
+  button.textContent=enabled?"고대비 켬":"고대비";
+}
+function toggleCaregiverMode() {
+  const enabled=document.body.classList.toggle("caregiver-on");
+  document.body.classList.toggle("large-text",enabled);
+  document.body.classList.toggle("high-contrast",enabled);
+  const button=document.getElementById("caregiverButton");
+  button.setAttribute("aria-pressed",String(enabled));
+  button.textContent=enabled?"보호자 보기 켬":"보호자 보기";
+  document.getElementById("contrastButton").setAttribute("aria-pressed",String(enabled));
+}
+function readCurrentPage() {
+  if(!("speechSynthesis" in window)) { alert("이 브라우저에서는 읽어주기를 지원하지 않습니다."); return; }
+  const active=document.querySelector(".page.active");
+  if(!active) return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(active.innerText);
+  utterance.lang="ko-KR";
+  window.speechSynthesis.speak(utterance);
+}
+function addAftercareItem() {
+  const date=document.getElementById("nextVisitDate").value;
+  const note=document.getElementById("aftercareText").value.trim();
+  if(!date && !note) { alert("날짜나 메모를 입력해 주세요."); return; }
+  const item=document.createElement("div");
+  item.className="check-row";
+  item.textContent=[date?"다음 일정: "+date:"",note].filter(Boolean).join(" · ");
+  document.getElementById("aftercareList").prepend(item);
+  document.getElementById("aftercareText").value="";
+}
+
+/* =========================
+   병원 내부 안내
+========================= */
+
+function selectRoom(name) {
+  document.getElementById("selectedRoom").textContent=
+    "선택한 장소: "+name+" (가상 안내)";
+}
+
+
+/* =========================
+   대기 현황
+========================= */
+
+let peopleAhead=3;
+
+function updateQueue() {
+  peopleAhead=Math.max(0,peopleAhead-1);
+
+  document.getElementById("ahead").textContent=peopleAhead+"명";
+
+  document.getElementById("waitTime").textContent=
+    peopleAhead===0 ? "곧 호출" : (peopleAhead*8)+"분";
+
+  document.getElementById("queueProgress").style.width=
+    (100-peopleAhead*16)+"%";
+}
+
+
+/* =========================
+   혼잡도 그래프
+========================= */
+
+const crowdData=[48,55,68,82,78,60,43,32,40];
+
+function drawChart() {
+  const canvas=document.getElementById("forecastChart");
+  if(!canvas) return;
+
+  const ctx=canvas.getContext("2d");
+  const w=canvas.width;
+  const h=canvas.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  const pad={l:35,r:12,t:15,b:30};
+  const chartW=w-pad.l-pad.r;
+  const chartH=h-pad.t-pad.b;
+
+  ctx.font="11px Arial";
+  ctx.fillStyle="#718096";
+  ctx.strokeStyle="#e5eaf2";
+
+  [0,25,50,75,100].forEach(v=>{
+    const y=pad.t+chartH*(1-v/100);
+    ctx.beginPath();
+    ctx.moveTo(pad.l,y);
+    ctx.lineTo(w-pad.r,y);
+    ctx.stroke();
+    ctx.fillText(v+"%",2,y+4);
+  });
+
+  const points=crowdData.map((v,i)=>({
+    x:pad.l+chartW*i/(crowdData.length-1),
+    y:pad.t+chartH*(1-v/100)
+  }));
+
+  ctx.beginPath();
+
+  points.forEach((p,i)=>{
+    if(i===0) ctx.moveTo(p.x,p.y);
+    else ctx.lineTo(p.x,p.y);
+  });
+
+  ctx.strokeStyle="#2563eb";
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  ctx.lineTo(points[points.length-1].x,pad.t+chartH);
+  ctx.lineTo(points[0].x,pad.t+chartH);
+  ctx.closePath();
+
+  ctx.fillStyle="rgba(37,99,235,.10)";
+  ctx.fill();
+
+  points.forEach((p,i)=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,4,0,Math.PI*2);
+    ctx.fillStyle="#2563eb";
+    ctx.fill();
+
+    ctx.fillStyle="#718096";
+    ctx.font="10px Arial";
+    ctx.textAlign="center";
+    ctx.fillText(i===0?"현재":(i*15)+"분",p.x,h-8);
+  });
+}
+
+
+/* =========================
+   방문 시간 추천
+========================= */
+
+const slotData=[
+  {time:"오전 9시",level:88},
+  {time:"오전 10시",level:76},
+  {time:"오전 11시",level:55},
+  {time:"오후 1시",level:43},
+  {time:"오후 2시",level:28},
+  {time:"오후 3시",level:39},
+  {time:"오후 4시",level:65}
+];
+
+function renderRecommendation() {
+  const target=document.getElementById("timeSlots");
+  if(!target) return;
+
+  target.innerHTML="";
+
+  slotData.forEach(slot=>{
+    const level=slot.level>=70?"혼잡":slot.level>=45?"보통":"여유";
+    const color=slot.level>=70?"red-fill":
+                slot.level>=45?"yellow-fill":"green-fill";
+
+    const row=document.createElement("div");
+    row.className="forecast-item";
+    row.style.margin="15px 0";
+
+    row.innerHTML=`
+      <span>${slot.time}</span>
+      <div class="bar-bg">
+        <div class="bar-fill ${color}" style="width:${slot.level}%"></div>
+      </div>
+      <b>${level}</b>
+    `;
+
+    target.appendChild(row);
+  });
+}
+
+
+/* =========================
+   초기 실행
+========================= */
+
+renderHospitals();
+renderRecommendation();
+drawChart();
+
+</script>
+
+</body>
+</html>
